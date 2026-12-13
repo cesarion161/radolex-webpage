@@ -1,0 +1,42 @@
+---
+title: "Starting Reinforcement Learning from First Principles: MDPs"
+description: "Notes from a backend engineer learning reinforcement learning the slow way — beginning with Markov decision processes, value functions, and the Bellman equations before touching any framework."
+publishDate: 2026-07-24
+draft: true
+---
+
+{/*
+  DRAFT — personal notes and outline. Flesh out each section with your own
+  intuitions and examples from the torch/mdp and torch/a-01 notebooks,
+  then set draft: false to publish.
+*/}
+
+After years of building backend systems, I've started a deliberate, ground-up study of reinforcement learning. This post is the first in a series of notes-to-self along the way — starting where the textbooks start: Markov decision processes.
+
+## Why start with MDPs and not a framework
+
+It's tempting to `pip install` a library, train an agent on CartPole, and call it learning. But RL libraries hide exactly the parts worth understanding: what the agent is actually optimizing, why the updates look the way they do, and when the whole approach breaks down. An MDP is the contract every RL algorithm is written against — so that's the place to start.
+
+{/* TODO: your personal motivation — what drew you to RL from backend engineering */}
+
+## The MDP formalism
+
+An MDP is defined by states, actions, transition dynamics, rewards, and a discount factor. The Markov property — that the future depends only on the current state — is what makes the whole framework tractable.
+
+{/* TODO: walk through a small concrete example (gridworld or similar) from your mdp notebook */}
+
+## Value functions and the Bellman equations
+
+The state-value function and action-value function, and how the Bellman expectation and optimality equations relate a state's value to its successors'. This recursive structure is the engine behind almost everything downstream — dynamic programming, TD learning, Q-learning.
+
+{/* TODO: derive the Bellman equation informally; show value iteration converging on the example */}
+
+## Where this connects to engineering intuition
+
+Coming from distributed systems, some of this feels familiar: an agent acting under uncertainty with delayed feedback is not so different from a service making decisions with partial information. The differences are just as instructive.
+
+{/* TODO: expand this analogy or cut it if it doesn't hold up */}
+
+## What's next
+
+Gymnasium environments and tabular methods first, then function approximation with PyTorch — building the networks by hand before reaching for anything higher-level.

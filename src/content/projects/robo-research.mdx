@@ -1,0 +1,20 @@
+---
+title: robo-research
+summary: A harness where a coding agent turns a one-sentence task and a simulated robot into a working policy, judged on test episodes it never sees.
+year: 2026
+status: research
+order: 2
+stack: [Claude Code, MuJoCo, PPO, PyTorch, Python]
+---
+
+You give it a robot body, such as a hopper, a Unitree Go2 or an SO-101 arm, and a sentence like "Do a backflip and land upright." A Claude Code agent writes the simulation environment and the success check. Once a human approves the environment, it is frozen and fingerprinted. Then the agent builds a policy, scripted or trained with PPO on a rented GPU, until it passes.
+
+The harness is built so that the agent cannot fool itself. Episodes are split into training, validation and a held-out set that is only used for the final number. An edit is kept only if its score improves, and a report on what happened is passed to the next session. A test fails the build if any robot's name appears in the harness code, so nothing is tuned for one body.
+
+Some results, all from the README:
+
+- Hopper backflip: the first policy passed 0 of 50 held-out episodes and the kept one passed 50 of 50, for at least $4.94 of agent time.
+- SO-101 pick-and-place from a random spot to a random target: 50 of 50, with one network trained for 165M steps, for $1.71.
+- Go2 walking over rough ground while being pushed: 44 of 50. Part of that miss is a simulator fault, which the README covers.
+
+All of this is in simulation, and most runs passed on their first try, so the improvement loop has only really been tested once. The next step is harder tasks where it has to work for its result.

@@ -1,0 +1,27 @@
+---
+title: Healthara
+summary: A personal AI health specialist that uses your own biology and daily data to explain why you feel the way you do and what to do next. I'm the technical co-founder.
+year: 2025
+status: live
+order: 0
+stack: [LangGraph, OpenAI, Python, FastAPI, NestJS, TypeScript, Next.js, Postgres]
+links:
+  - { label: healthara.ai, url: "https://healthara.ai" }
+  - { label: App, url: "https://app.healthara.ai" }
+---
+
+Most health apps show you numbers: sleep scores, heart-rate variability, lab values, genetic reports, each in its own tab. Healthara connects them to your biology and explains what they mean. It tells you why you feel the way you do today, what is driving it, where your current trajectory leads and what to do this week.
+
+The first area is brain health: stress resilience, focus, burnout risk, mood and long-term brain ageing. The system is designed so that more areas, such as metabolic or cardiovascular health, can be added without rebuilding the core.
+
+I'm the technical co-founder, which in practice means everything technical and a good share of what isn't. That covers the architecture, the AI system, the backend, the web app, infrastructure, security, the release process and the launch plan. A small team works with me on mobile and backend.
+
+## Ara, the AI coach
+
+Ara is a multi-agent system built on LangGraph. Every message is first checked for signs of crisis, which takes priority over everything else. Then an intent classifier routes it to one of fourteen workflows, from explaining a symptom to reading a lab report or building a four-week protocol.
+
+Each workflow fetches only the slice of the user's data it needs. A full genetic panel is never sent to the model, only the variants that matter for the question, which keeps answers focused and costs predictable. Quick questions go to a fast model and reasoning-heavy ones to a stronger one. A final pass enforces the safety rules on every answer: no diagnoses, no prescription drugs, and a source for every research claim.
+
+## Building with health data
+
+Health data raises the bar for everything around the model. That means consent and data protection, cost and abuse limits, an audited production environment, and a release process that keeps staging and production apart. Healthara is in alpha at [app.healthara.ai](https://app.healthara.ai).

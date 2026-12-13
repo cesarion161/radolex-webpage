@@ -1,0 +1,14 @@
+---
+title: Energy cost of learning
+summary: A research harness that measures how many joules a learning rule needs to reach a target accuracy on different kinds of hardware.
+year: 2026
+status: research
+order: 3
+stack: [Python, NumPy, aihwkit]
+---
+
+Alternatives to backpropagation are often justified as cheaper on future hardware. I wanted to check that claim with numbers instead of arguments. The question here is simple: to reach a given accuracy, counting both training and inference, how much energy does each learning rule spend?
+
+Every network and learning rule computes through a meter that records each multiply-accumulate, memory access and weight write in a ledger. A lint check stops model code from computing anywhere else, and the test suite includes cheating attempts that must fail. The ledger is then priced with hardware profiles: a GPU, a digital accelerator at 45 nm and 7 nm, a neuromorphic chip and analog in-memory compute. Every price comes with its source and is checked against published chips.
+
+Phase one compared backprop, feedback alignment and Kolen-Pollack on MNIST, Fashion-MNIST and CIFAR-10 across 675 tuning runs and 246 final runs. The result was negative: no baseline beat backprop beyond seed noise, on any hardware profile. That is useful to know before building anything fancier, and it is the baseline the next phase has to beat.

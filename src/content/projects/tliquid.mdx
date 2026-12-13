@@ -1,0 +1,17 @@
+---
+title: TLiquid
+summary: An open-source macOS menu-bar translator. Select text anywhere, press a hotkey, and your own LLM translates it.
+year: 2026
+status: live
+order: 5
+stack: [Rust, Tauri 2, Svelte 5, OpenAI, Anthropic, Gemini, OpenRouter]
+links:
+  - { label: tliquid.app, url: "https://tliquid.app" }
+  - { label: GitHub, url: "https://github.com/cesarion161/TLiquid" }
+---
+
+I translate text all day and wanted it to feel like part of the system rather than a trip to a browser tab. TLiquid lives in the menu bar: select text, press the hotkey, read the result, press Enter to copy.
+
+It is bring-your-own-key. Requests go straight from your machine to the provider you chose, with your key stored in the macOS Keychain. There is no server of mine in between and no telemetry, which you can check, because the code is open under MIT.
+
+It went from a product spec to a public release in about two weeks. Most of the work was not the translation itself but the system integration: global shortcuts, clipboard behaviour, the tray lifecycle and Gatekeeper for an unsigned app.

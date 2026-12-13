@@ -1,0 +1,18 @@
+---
+title: orange
+summary: A coordinator that runs AI agents from a spec to merged pull requests, with a person steering and approving the merges.
+year: 2026
+status: active
+order: 1
+stack: [AI coding agents, MCP, Java, Spring Boot, Postgres, Docker]
+links:
+  - { label: GitHub, url: "https://github.com/cesarion161/orange" }
+---
+
+I started orange because I was running a lot of coding agents in parallel and losing track of them. Now it does the bookkeeping. A planner agent turns a request into a graph of tasks. Worker agents implement them in containers of their own. A reviewer and a judge decide whether the work can go further, and nothing is merged until verification commands pass on the result.
+
+Each agent runs as its own process behind a harness adapter, so orange is not tied to one model or tool. Claude Code is the first harness, and others plug into the same interface. orange reads each agent's event stream and gives it a small MCP server with tools for reporting results, asking a human, submitting reviews and judging. Every run gets its own token, its own clone and a time-limited lease, so a crashed or stuck run is reclaimed and never blocks the rest.
+
+The part I find most interesting is where it needs a person. orange keeps an attention inbox for anything that wants me, such as a plan to approve or a task that is stuck, and sends it to my phone. Everything else it handles itself. It runs on a small VPS.
+
+The first version carried Temporal and a Python sidecar, and its parallel tasks kept editing the same files until their pull requests conflicted. The second version dropped both and was rebuilt around isolated workspaces and integration after verification. The design specs are in the repository.
